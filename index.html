@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>食堂と酒場 ともしび</title>
+<meta name="description" content="昼はレストラン、夜は居酒屋。食堂と酒場「ともしび」公式サイト（ポートフォリオ用デモ）。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:min(78vh,720px)}
+.side{position:relative;display:grid;align-items:end;padding:clamp(28px,4vw,56px);color:#fff;overflow:hidden;text-decoration:none}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.side:hover img{transform:scale(1.04)}
+.side::after{content:"";position:absolute;inset:0}
+.day::after{background:linear-gradient(to top,rgba(70,35,10,.72),rgba(70,35,10,0) 60%)}
+.nt::after{background:linear-gradient(to top,rgba(10,14,32,.85),rgba(10,14,32,.1) 60%)}
+.side .tx{position:relative;z-index:1}
+.side small{display:inline-block;font-size:13px;padding:3px 12px;border-radius:4px;background:rgba(255,255,255,.9);color:#2b2118;font-weight:500}
+.nt small{background:#f2a33a;color:#1a1206}
+.side h2{font-size:clamp(26px,3.4vw,40px);margin:12px 0 6px}
+.side p{margin:0;max-width:24em;opacity:.95}
+.side .go{display:inline-block;margin-top:14px;border-bottom:1.5px solid currentColor}
+.intro{background:var(--card);border-bottom:1px solid var(--line)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+.intro h1{font-size:clamp(28px,3.8vw,42px)}
+.now{border-radius:12px;padding:20px 24px;background:var(--soft)}
+.now b{display:block;font-family:"Zen Kaku Gothic New";font-size:22px}
+.now .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2f9e5b;margin-right:8px;vertical-align:middle}
+.now.closed .dot{background:#999}
+.news{list-style:none;padding:0;margin:20px 0 0}
+.news li{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--sub);font-size:14px;white-space:nowrap}
+@media(max-width:760px){.split{grid-template-columns:1fr}.side{min-height:58vh}.intro .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+
+<div class="split">
+  <a class="side day" href="lunch.html">
+    <img src="https://images.unsplash.com/photo-1693129361452-f9a777fe625e?w=1200&q=70&auto=format&fit=crop" alt="とんかつ定食" fetchpriority="high">
+    <div class="tx"><small>11:00 – 14:30</small><h2>昼は、食堂。</h2><p>ご飯とみそ汁がうれしい、日替わりの定食。気軽なランチにどうぞ。</p><span class="go">昼のメニューを見る →</span></div>
+  </a>
+  <a class="side nt" href="night.html">
+    <img src="https://images.unsplash.com/photo-1649591840628-767380a19104?w=1200&q=70&auto=format&fit=crop" alt="提灯が灯る夜の店内">
+    <div class="tx"><small>17:00 – 23:00</small><h2>夜は、酒場。</h2><p>焼きたての串と冷えた一杯。カラオケで盛り上がれる個室もあります。</p><span class="go">夜のメニューを見る →</span></div>
+  </a>
+</div>
+
+<section class="band intro">
+  <div class="wrap">
+    <div>
+      <h1>一日に二度、<br>お店の灯りがともります。</h1>
+      <p class="lead">「ともしび」は、昼はレストラン、夜は居酒屋として営業するお店です。食材と調味料にこだわった料理を、時間帯ごとの楽しみ方でお届けします。</p>
+      <p class="note">※ポートフォリオ用のデモサイトです。店名・メニュー・価格などの掲載内容はすべてサンプルです。</p>
+    </div>
+    <div class="now" id="now" role="status"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>ともしびの楽しみ方</h2>
+    <div class="g3" style="margin-top:26px">
+      <a class="card" href="concept.html" style="text-decoration:none"><img src="https://images.unsplash.com/photo-1766582931800-fd79665257fa?w=700&q=70&auto=format&fit=crop" alt="小鉢が並ぶ和食" loading="lazy"><div class="bd"><span class="tagline">こだわり</span><h3>食材と調味料に、まっすぐ。</h3><p>地元の野菜と、蔵元から取り寄せる醤油・味噌。毎日の料理の土台です。</p></div></a>
+      <a class="card" href="lunch.html" style="text-decoration:none"><img src="https://images.unsplash.com/photo-1776145674807-7b1558e760ed?w=700&q=70&auto=format&fit=crop" alt="天ぷらとそばの定食" loading="lazy"><div class="bd"><span class="tagline">昼</span><h3>日替わり定食 950円〜</h3><p>ご飯おかわり無料。お一人さまでも入りやすいカウンター席があります。</p></div></a>
+      <a class="card" href="night.html" style="text-decoration:none"><img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=700&q=70&auto=format&fit=crop" alt="カラオケ用のマイク" loading="lazy"><div class="bd"><span class="tagline">夜</span><h3>カラオケ付き個室あり</h3><p>飲み放題付きの宴会コースは3,500円から。歓送迎会や女子会にも。</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap g2" style="align-items:start">
+    <div>
+      <h2>お知らせ</h2>
+      <ul class="news" id="news"></ul>
+      <p class="note">お知らせは、お店のスタッフさまが管理画面から更新できます。</p>
+    </div>
+    <div>
+      <h2>アクセス</h2>
+      <dl class="info"><dt>住所</dt><dd>〒000-0000 ○○市○○町1-2-3</dd><dt>最寄り駅</dt><dd>○○駅 南口から徒歩3分</dd><dt>電話</dt><dd>000-000-0000</dd></dl>
+      <p style="margin-top:22px"><a class="btn ghost" href="access.html">店舗情報・アクセス</a></p>
+    </div>
+  </div>
+</section>
+
+<footer id="ft"></footer>
+<script src="common.js"></script>
+<script>
+{
+const news=[["2026-12-01","年末年始の営業日と、忘年会コースのご予約受付を始めました。"],["2026-11-15","冬の昼定食に「豚汁定食」が加わりました。"],["2026-11-01","カラオケ個室を改装しました。最大12名さままでご利用いただけます。"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('news').innerHTML=news.map(([d,t])=>`<li><time datetime="${d}">${d.replaceAll('-','.')}</time><span>${esc(t)}</span></li>`).join('');
+const n=new Date(),day=n.getDay(),h=n.getHours()+n.getMinutes()/60,el=document.getElementById('now');
+let s,c='';
+if(day===1){s='本日（月曜日）は定休日です';c='closed';}
+else if(h>=11&&h<14.5){s='ただいまランチ営業中';}
+else if(h>=17&&h<23){s='ただいまディナー営業中';}
+else if(h<11){s='本日は11:00からランチ営業';c='closed';}
+else if(h<17){s='17:00からディナー営業';c='closed';}
+else{s='本日の営業は終了しました';c='closed';}
+el.className='now '+c;el.innerHTML=`<span class="dot"></span><b style="display:inline">${s}</b><p class="note" style="margin:8px 0 0">ランチ 11:00–14:30／ディナー 17:00–23:00／月曜定休</p>`;
+}
+</script>
+</body>
+</html>
