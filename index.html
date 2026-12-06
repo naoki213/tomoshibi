@@ -5,104 +5,419 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>食堂と酒場 ともしび</title>
-<meta name="description" content="昼はレストラン、夜は居酒屋。食堂と酒場「ともしび」公式サイト（ポートフォリオ用デモ）。">
+<meta name="description" content="昼は食堂、夜は酒場。食堂と酒場「ともしび」公式サイト（ポートフォリオ用デモ）。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.split{display:grid;grid-template-columns:1fr 1fr;min-height:min(78vh,720px)}
-.side{position:relative;display:grid;align-items:end;padding:clamp(28px,4vw,56px);color:#fff;overflow:hidden;text-decoration:none}
-.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.side:hover img{transform:scale(1.04)}
-.side::after{content:"";position:absolute;inset:0}
-.day::after{background:linear-gradient(to top,rgba(70,35,10,.72),rgba(70,35,10,0) 60%)}
-.nt::after{background:linear-gradient(to top,rgba(10,14,32,.85),rgba(10,14,32,.1) 60%)}
-.side .tx{position:relative;z-index:1}
-.side small{display:inline-block;font-size:13px;padding:3px 12px;border-radius:4px;background:rgba(255,255,255,.9);color:#2b2118;font-weight:500}
-.nt small{background:#f2a33a;color:#1a1206}
-.side h2{font-size:clamp(26px,3.4vw,40px);margin:12px 0 6px}
-.side p{margin:0;max-width:24em;opacity:.95}
-.side .go{display:inline-block;margin-top:14px;border-bottom:1.5px solid currentColor}
-.intro{background:var(--card);border-bottom:1px solid var(--line)}
-.intro .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:center}
-.intro h1{font-size:clamp(28px,3.8vw,42px)}
-.now{border-radius:12px;padding:20px 24px;background:var(--soft)}
-.now b{display:block;font-family:"Zen Kaku Gothic New";font-size:22px}
-.now .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2f9e5b;margin-right:8px;vertical-align:middle}
-.now.closed .dot{background:#999}
-.news{list-style:none;padding:0;margin:20px 0 0}
-.news li{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.news time{color:var(--sub);font-size:14px;white-space:nowrap}
-@media(max-width:760px){.split{grid-template-columns:1fr}.side{min-height:58vh}.intro .wrap{grid-template-columns:1fr}}
+/* ---- 時計とタイムライン（固定） ---- */
+.clock{display:flex;align-items:baseline;gap:14px;margin-left:clamp(16px,4vw,72px);line-height:1;padding-left:clamp(16px,2vw,28px);border-left:1px solid var(--line)}
+.clock b{font-family:var(--num);font-weight:500;font-size:clamp(22px,2vw,28px);letter-spacing:.04em;font-variant-numeric:tabular-nums;min-width:3.1em}
+.clock span{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.24em;color:var(--sub);white-space:nowrap}
+.clock span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sub)}
+.clock.open span::before{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.tl{position:fixed;right:max(2.4vw,14px);top:50%;transform:translateY(-50%);height:min(60vh,520px);width:44px;z-index:40;pointer-events:none}
+.tl i{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.tl .biz{position:absolute;left:calc(50% - 1px);width:3px;background:var(--ink);opacity:.55}
+.tl em{position:absolute;right:calc(50% + 10px);transform:translateY(-50%);font-family:var(--num);font-style:normal;font-size:12px;color:var(--sub)}
+.tl em::after{content:"";position:absolute;left:calc(100% + 4px);top:50%;width:5px;height:1px;background:var(--sub)}
+.tl .dot{position:absolute;left:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg),0 0 calc(var(--lit)*18px) var(--acc)}
+
+/* ---- 共通セクション ---- */
+.sec{position:relative;padding:clamp(90px,12vw,180px) max(8vw,24px) clamp(90px,12vw,180px) max(6vw,20px)}
+.stamp{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(28px,4vw,52px)}
+.stamp b{font-family:var(--num);font-weight:400;font-size:clamp(22px,2.4vw,30px);font-style:italic}
+.stamp span{font-size:12px;letter-spacing:.3em;color:var(--sub)}
+.stamp::after{content:"";flex:1;max-width:220px;height:1px;background:var(--line);align-self:center}
+.big{font-size:clamp(38px,6.4vw,92px);font-weight:800;letter-spacing:.1em;line-height:1.3}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* ---- 10:00 ヒーロー ---- */
+.hero{min-height:calc(100svh - 61px);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);padding:clamp(40px,6vh,80px) max(8vw,24px) 140px max(6vw,20px);align-items:start}
+.hero h1{writing-mode:vertical-rl;font-size:clamp(34px,4.6vw,64px);font-weight:800;letter-spacing:.24em;line-height:1.7;height:max-content}
+.hero h1 span{display:block}
+.hero h1 span+span{margin-top:3.2em}
+.hero .ph1{grid-column:3;grid-row:1/3;width:100%;aspect-ratio:3/4;object-fit:cover;align-self:end;filter:saturate(.85) contrast(1.02)}
+.hero .copy{grid-column:2;grid-row:1;align-self:end;padding-bottom:6px}
+.hero .copy p{margin:0;max-width:22em}
+.hero .copy .en{display:block;font-size:clamp(20px,2.2vw,28px);margin-bottom:22px;color:var(--acc)}
+.hero .hrs{grid-column:2;grid-row:2;align-self:end;display:grid;grid-template-columns:auto 1fr;gap:4px 22px;font-size:13px;letter-spacing:.14em;border-top:1px solid var(--line);padding-top:18px;max-width:340px}
+.hero .hrs dt{color:var(--sub)}.hero .hrs dd{margin:0;font-family:var(--num);font-size:17px;letter-spacing:.06em}
+.cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:11px;letter-spacing:.34em;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:12px}
+.cue::after{content:"";width:1px;height:48px;background:linear-gradient(var(--sub),transparent);animation:drip 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---- 11:00 昼の部 ---- */
+.lunch-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.lunch-head .lead{margin:0}
+.daily{margin-top:clamp(48px,6vw,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+.daily figure{margin:0;position:relative}
+.daily figure img{width:100%;aspect-ratio:5/4;object-fit:cover;filter:saturate(.9)}
+.daily figcaption{position:absolute;left:-1px;top:-1px;background:var(--bg);padding:0 18px 12px 0;font-size:12px;letter-spacing:.24em}
+.week{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.week li{display:grid;grid-template-columns:2.6em 1fr auto;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);color:var(--sub);transition:color .3s}
+.week li b{font-family:var(--mincho);font-weight:700;color:var(--ink)}
+.week li em{font-style:normal;font-family:var(--num);font-size:18px}
+.week li.today{color:var(--ink)}
+.week li.today span{font-family:var(--mincho);font-size:clamp(19px,1.8vw,23px);font-weight:700}
+.week li.today::after{content:"本日";grid-column:1/-1;order:-1;font-size:11px;letter-spacing:.3em;color:var(--acc);margin-bottom:-10px}
+.week-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.week-h h3{font-size:20px}
+.week-h small{color:var(--sub);font-size:12px}
+.teishoku{margin-top:clamp(64px,8vw,120px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.teishoku article{display:flex;flex-direction:column}
+.teishoku article:nth-child(2){margin-top:clamp(40px,6vw,96px)}
+.teishoku article:nth-child(3){margin-top:clamp(20px,3vw,48px)}
+.teishoku .n{font-family:var(--num);font-style:italic;font-size:15px;color:var(--sub)}
+.teishoku img{width:100%;aspect-ratio:4/5;object-fit:cover;margin:10px 0 18px;filter:saturate(.9);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.teishoku .im{overflow:hidden}
+.teishoku article:hover img{transform:scale(1.04)}
+.teishoku h3{font-size:20px}
+.teishoku p{margin:6px 0 0;color:var(--sub);font-size:14px}
+.teishoku .pr{font-family:var(--num);font-size:24px;margin-top:8px}
+.teishoku .pr small{font-family:var(--goth);font-size:11px;color:var(--sub);margin-left:6px}
+
+/* ---- 14:30 中休み ---- */
+.idle{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,110px);align-items:center}
+.idle .im{position:relative}
+.idle .im img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.8) sepia(.12)}
+.idle .im::after{content:"仕込み";position:absolute;right:-1.3em;top:12%;writing-mode:vertical-rl;font-family:var(--mincho);font-size:13px;letter-spacing:.6em;color:var(--sub)}
+.kodawari{list-style:none;padding:0;margin:36px 0 0;counter-reset:k}
+.kodawari li{display:grid;grid-template-columns:3.2em 1fr;gap:8px;padding:22px 0;border-top:1px solid var(--line)}
+.kodawari li::before{counter-increment:k;content:counter(k,cjk-ideographic);font-family:var(--mincho);font-size:22px;color:var(--acc);line-height:1.4}
+.kodawari h3{font-size:19px}
+.kodawari p{margin:6px 0 0;color:var(--sub);font-size:14px}
+
+/* ---- 17:00 灯りをともす（スティッキー） ---- */
+.dusk{height:320vh;position:relative;padding:0}
+.dusk .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0d0d12}
+.dusk .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dusk .im-d{filter:saturate(.75) sepia(.25) brightness(calc(1 - var(--p)*.55))}
+.dusk .im-n{opacity:var(--n);filter:saturate(1.05)}
+.dusk .shade{position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,14,.78),rgba(8,8,14,.15) 70%),linear-gradient(to top,rgba(8,8,14,.6),transparent 40%)}
+.dusk .warm{position:absolute;inset:0;background:radial-gradient(70% 60% at 30% 40%,rgba(230,120,50,.45),transparent 70%);opacity:calc(var(--p)*(1 - var(--n)));mix-blend-mode:soft-light}
+.dusk .txt{position:absolute;left:max(6vw,20px);top:50%;transform:translateY(-50%);color:#f3eadb;max-width:min(640px,80vw)}
+.dusk .line{position:absolute;left:0;top:0;transform:translateY(-50%);width:max-content;max-width:min(640px,80vw)}
+.dusk .line h2{font-size:clamp(38px,6vw,86px);font-weight:800;letter-spacing:.14em;line-height:1.35;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.dusk .line p{margin:18px 0 0;font-size:15px;opacity:.85}
+.dusk .l1{opacity:calc(1 - var(--p)*2.6);transform:translateY(calc(-50% - var(--p)*60px))}
+.dusk .l2{opacity:clamp(0,(var(--p) - .5)*3,1);transform:translateY(calc(-50% + (1 - clamp(0,(var(--p) - .5)*3,1))*40px))}
+.chochin{position:absolute;right:max(10vw,24px);top:50%;width:clamp(120px,15vw,210px);transform:translateY(-52%) rotate(calc((1 - var(--p))*3deg));transform-origin:50% -40%}
+.chochin svg{width:100%;height:auto;overflow:visible;display:block}
+.chochin .lit{opacity:var(--lt)}
+.chochin .halo{position:absolute;left:50%;top:55%;width:340%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,70,.55),rgba(255,120,40,.18) 45%,transparent 70%);opacity:var(--lt);pointer-events:none}
+.flick{animation:flick 3.2s infinite}
+@keyframes flick{0%,100%{filter:brightness(1)}42%{filter:brightness(1.06)}45%{filter:brightness(.94)}48%{filter:brightness(1.04)}}
+
+/* ---- 18:00 夜の部 ---- */
+.night-a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:start}
+.bleed{margin-left:calc(-1*max(6vw,20px))}
+.bleed img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.bleed img+img{width:52%;aspect-ratio:1;margin:-22% 0 0 auto;position:relative;border:10px solid var(--bg)}
+.oshinagaki{margin-top:28px}
+.oshinagaki h3{font-size:14px;letter-spacing:.4em;color:var(--acc);margin-top:44px;display:flex;align-items:center;gap:14px;font-family:var(--goth);font-weight:500}
+.oshinagaki h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.oshinagaki .mlist{margin-top:6px}
+.oshinagaki .mlist li{padding:10px 0}
+
+/* ---- 20:00 宴・カラオケ ---- */
+.utage-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.courses{margin-top:clamp(48px,6vw,90px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.courses div{padding:30px clamp(16px,2.4vw,36px) 34px}
+.courses div+div{border-left:1px solid var(--line)}
+.courses h3{font-size:18px}
+.courses .y{font-family:var(--num);font-size:clamp(40px,4.6vw,62px);line-height:1.1;margin:14px 0 10px;color:var(--acc)}
+.courses .y small{font-family:var(--goth);font-size:13px;color:var(--sub);margin-left:6px}
+.courses p{margin:0;font-size:14px;color:var(--sub)}
+.kara{margin-top:clamp(64px,8vw,120px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.kara img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.kara ul{list-style:none;padding:0;margin:20px 0 28px}
+.kara li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+
+/* ---- 22:00 お知らせ・アクセス・予約 ---- */
+.last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px)}
+.news{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.news time{font-family:var(--num);font-size:16px;color:var(--sub)}
+.now{margin-top:30px;display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.12em}
+.now::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sub)}
+.now.open::before{background:#5fbf7f;box-shadow:0 0 10px #5fbf7f}
+.rsv-blk{grid-column:1/-1;margin-top:clamp(40px,6vw,80px);padding-top:clamp(40px,6vw,80px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 60px;align-items:end}
+.tel{font-family:var(--num);font-size:clamp(34px,4vw,52px);letter-spacing:.04em;line-height:1;text-decoration:none;display:block;margin-bottom:22px}
+.oyasumi{padding:clamp(120px,18vw,240px) max(6vw,20px) clamp(80px,10vw,140px);text-align:center}
+.oyasumi h2{font-size:clamp(30px,4.4vw,58px);letter-spacing:.3em;font-weight:500}
+.oyasumi p{color:var(--sub);font-size:13px;letter-spacing:.2em;margin-top:22px}
+
+@media(max-width:900px){
+  .tl{display:none}
+  .sec{padding-right:max(6vw,20px)}
+  .hero{grid-template-columns:auto minmax(0,1fr);padding-bottom:120px}
+  .hero .ph1{grid-column:2;grid-row:1;aspect-ratio:4/5}
+  .hero .copy{grid-column:1/-1;grid-row:2}
+  .hero .hrs{grid-column:1/-1;grid-row:3}
+  .hero h1{font-size:clamp(28px,8vw,44px)}
+  .lunch-head,.daily,.idle,.night-a,.utage-h,.kara,.last,.rsv-blk{grid-template-columns:1fr}
+  .teishoku{grid-template-columns:1fr}
+  .teishoku article:nth-child(n){margin-top:0}
+  .courses{grid-template-columns:1fr}
+  .courses div+div{border-left:0;border-top:1px solid var(--line)}
+  .bleed{position:static;margin-right:calc(-1*max(6vw,20px))}
+  .idle .im::after{display:none}
+  .chochin{right:6vw;top:auto;bottom:16vh;transform:none;width:110px}
+  .dusk .txt{top:38%}
+  .clock{margin-left:auto;padding-left:14px}
+  .clock span{display:none}
+  .menu{margin-left:8px}
+  .cue{display:none}
+}
 </style>
 </head>
 <body>
 <header id="hd"></header>
 
-<div class="split">
-  <a class="side day" href="lunch.html">
-    <img src="https://images.unsplash.com/photo-1693129361452-f9a777fe625e?w=1200&q=70&auto=format&fit=crop" alt="とんかつ定食" fetchpriority="high">
-    <div class="tx"><small>11:00 – 14:30</small><h2>昼は、食堂。</h2><p>ご飯とみそ汁がうれしい、日替わりの定食。気軽なランチにどうぞ。</p><span class="go">昼のメニューを見る →</span></div>
-  </a>
-  <a class="side nt" href="night.html">
-    <img src="https://images.unsplash.com/photo-1649591840628-767380a19104?w=1200&q=70&auto=format&fit=crop" alt="提灯が灯る夜の店内">
-    <div class="tx"><small>17:00 – 23:00</small><h2>夜は、酒場。</h2><p>焼きたての串と冷えた一杯。カラオケで盛り上がれる個室もあります。</p><span class="go">夜のメニューを見る →</span></div>
-  </a>
-</div>
+<div class="tl" id="tl" aria-hidden="true"></div>
 
-<section class="band intro">
-  <div class="wrap">
-    <div>
-      <h1>一日に二度、<br>お店の灯りがともります。</h1>
-      <p class="lead">「ともしび」は、昼はレストラン、夜は居酒屋として営業するお店です。食材と調味料にこだわった料理を、時間帯ごとの楽しみ方でお届けします。</p>
-      <p class="note">※ポートフォリオ用のデモサイトです。店名・メニュー・価格などの掲載内容はすべてサンプルです。</p>
+<main>
+<!-- 10:00 -->
+<section class="hero" data-t="10">
+  <h1><span>昼は、食堂。</span><span>夜は、酒場。</span></h1>
+  <div class="copy rv">
+    <span class="en">— one shop, two lights.</span>
+    <p>朝いちばんにだしを引き、十一時に暖簾を出す。日が落ちたら、店先の提灯に火を入れる。<br>「ともしび」は、一日に二度ひらく町の店です。</p>
+  </div>
+  <dl class="hrs rv d1"><dt>昼の部</dt><dd>11:00 – 14:30</dd><dt>夜の部</dt><dd>17:00 – 23:00</dd><dt>定休日</dt><dd style="font-family:var(--goth);font-size:13px">月曜日</dd></dl>
+  <img class="ph1" src="https://images.unsplash.com/photo-1766582931800-fd79665257fa?w=1100&q=72&auto=format&fit=crop" alt="小鉢が並ぶ和食の膳" fetchpriority="high">
+  <div class="cue">SCROLL — 時間が進みます</div>
+</section>
+
+<!-- 11:00 -->
+<section class="sec" data-t="11" id="lunch">
+  <div class="stamp rv"><b>11:00</b><span>昼の部、開店</span></div>
+  <div class="lunch-head">
+    <h2 class="big rv">ご飯とみそ汁が、<br>うれしい昼。</h2>
+    <p class="lead rv d1">定食はすべて、ご飯（おかわり自由）・みそ汁・小鉢・香の物付き。カウンターもあるので、おひとりでもどうぞ。</p>
+  </div>
+
+  <div class="daily">
+    <figure class="rv"><img src="https://images.unsplash.com/photo-1679640616372-424bc1ede223?w=1000&q=72&auto=format&fit=crop" alt="日替わり定食" loading="lazy"><figcaption>日替わり　950円</figcaption></figure>
+    <div class="rv d1">
+      <div class="week-h"><h3>今週の日替わり</h3><small>税込 950円</small></div>
+      <ul class="week" id="week"></ul>
     </div>
-    <div class="now" id="now" role="status"></div>
+  </div>
+
+  <div class="teishoku">
+    <article class="rv"><span class="n">no.1</span><div class="im"><img src="https://images.unsplash.com/photo-1693129361452-f9a777fe625e?w=700&q=72&auto=format&fit=crop" alt="ロースかつ定食" loading="lazy"></div><h3>ロースかつ定食</h3><p>厚切りの豚ロースを、さくっと。</p><div class="pr">1,200<small>円</small></div></article>
+    <article class="rv d1"><span class="n">no.2</span><div class="im"><img src="https://images.unsplash.com/photo-1679640616372-424bc1ede223?w=700&q=72&auto=format&fit=crop" alt="からあげ定食" loading="lazy"></div><h3>からあげ定食</h3><p>醤油と生姜に、ひと晩漬けて。</p><div class="pr">1,050<small>円</small></div></article>
+    <article class="rv d2"><span class="n">no.3</span><div class="im"><img src="https://images.unsplash.com/photo-1776145674807-7b1558e760ed?w=700&q=72&auto=format&fit=crop" alt="天ぷらとそばの膳" loading="lazy"></div><h3>天ぷらとそば膳</h3><p>海老と季節の野菜に、小さなおそば。</p><div class="pr">1,350<small>円</small></div></article>
+  </div>
+  <p style="margin-top:56px"><a class="more" href="lunch.html">昼の献立をすべて見る</a></p>
+</section>
+
+<!-- 14:30 -->
+<section class="sec" data-t="14.5" id="kodawari">
+  <div class="stamp rv"><b>14:30</b><span>中休み</span></div>
+  <div class="idle">
+    <div class="im rv"><img src="https://images.unsplash.com/photo-1763604048392-18f8383a6542?w=900&q=72&auto=format&fit=crop" alt="炭火で焼かれる串" loading="lazy"></div>
+    <div>
+      <h2 class="rv">暖簾をしまったあとは、<br>夜の仕込み。</h2>
+      <ol class="kodawari">
+        <li class="rv"><div><h3>野菜は、朝どれを。</h3><p>近所の農家さんから、その朝に届いたものだけ。お米は契約農家の特別栽培米です。</p></div></li>
+        <li class="rv"><div><h3>醤油と味噌は、蔵元から。</h3><p>昔ながらの製法の醤油と味噌を直接取り寄せ、だしは毎朝、昆布とかつお節で。</p></div></li>
+        <li class="rv"><div><h3>串は、注文を受けてから。</h3><p>夜の串は仕込んでおいて、焼くのは注文が入ってから。炭はいまのうちに熾しておきます。</p></div></li>
+      </ol>
+      <p style="margin-top:36px"><a class="more" href="concept.html">ともしびのこだわり</a></p>
+    </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2>ともしびの楽しみ方</h2>
-    <div class="g3" style="margin-top:26px">
-      <a class="card" href="concept.html" style="text-decoration:none"><img src="https://images.unsplash.com/photo-1766582931800-fd79665257fa?w=700&q=70&auto=format&fit=crop" alt="小鉢が並ぶ和食" loading="lazy"><div class="bd"><span class="tagline">こだわり</span><h3>食材と調味料に、まっすぐ。</h3><p>地元の野菜と、蔵元から取り寄せる醤油・味噌。毎日の料理の土台です。</p></div></a>
-      <a class="card" href="lunch.html" style="text-decoration:none"><img src="https://images.unsplash.com/photo-1776145674807-7b1558e760ed?w=700&q=70&auto=format&fit=crop" alt="天ぷらとそばの定食" loading="lazy"><div class="bd"><span class="tagline">昼</span><h3>日替わり定食 950円〜</h3><p>ご飯おかわり無料。お一人さまでも入りやすいカウンター席があります。</p></div></a>
-      <a class="card" href="night.html" style="text-decoration:none"><img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=700&q=70&auto=format&fit=crop" alt="カラオケ用のマイク" loading="lazy"><div class="bd"><span class="tagline">夜</span><h3>カラオケ付き個室あり</h3><p>飲み放題付きの宴会コースは3,500円から。歓送迎会や女子会にも。</p></div></a>
+<!-- 16:30 → 18:00 -->
+<section class="dusk" data-t="16.5" id="dusk" style="--p:0;--n:0;--lt:0">
+  <div class="stage">
+    <img class="im-d" src="https://images.unsplash.com/photo-1693129361452-f9a777fe625e?w=1800&q=70&auto=format&fit=crop" alt="" loading="lazy">
+    <img class="im-n" src="https://images.unsplash.com/photo-1649591840628-767380a19104?w=1800&q=72&auto=format&fit=crop" alt="提灯が灯る夜の店内" loading="lazy">
+    <div class="warm"></div>
+    <div class="shade"></div>
+    <div class="txt">
+      <div class="line l1"><h2>昼の部、<br>おしまい。</h2><p>西日が、カウンターの奥まで伸びてくる頃。</p></div>
+      <div class="line l2"><h2>灯りを、<br>ともす。</h2><p>十七時。店先の提灯に火が入ったら、夜の部のはじまりです。</p></div>
+    </div>
+    <div class="chochin flick" aria-hidden="true">
+      <div class="halo"></div>
+      <svg viewBox="0 0 120 190">
+        <defs>
+          <radialGradient id="cg" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".45" stop-color="#f29a3c"/><stop offset="1" stop-color="#b03a1a"/></radialGradient>
+          <clipPath id="cb"><path d="M60 22C14 22 4 60 4 96s10 74 56 74 56-38 56-74S106 22 60 22z"/></clipPath>
+        </defs>
+        <path d="M60 0v10" stroke="#2a2420" stroke-width="2"/>
+        <rect x="30" y="10" width="60" height="14" fill="#1a1512"/>
+        <path d="M60 22C14 22 4 60 4 96s10 74 56 74 56-38 56-74S106 22 60 22z" fill="#d9cdb8"/>
+        <path class="lit" d="M60 22C14 22 4 60 4 96s10 74 56 74 56-38 56-74S106 22 60 22z" fill="url(#cg)"/>
+        <g clip-path="url(#cb)" stroke="#5a3a28" stroke-opacity=".35" stroke-width="1.2" fill="none">
+          <path d="M0 38h120M0 52h120M0 66h120M0 80h120M0 94h120M0 108h120M0 122h120M0 136h120M0 150h120"/>
+        </g>
+        <text x="60" y="112" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="46" fill="#1a1512" fill-opacity=".85">灯</text>
+        <rect x="30" y="168" width="60" height="14" fill="#1a1512"/>
+        <path d="M52 182v8M60 182v8M68 182v8" stroke="#8a2a18" stroke-width="2"/>
+      </svg>
     </div>
   </div>
 </section>
 
-<section class="band" style="background:var(--soft)">
-  <div class="wrap g2" style="align-items:start">
+<!-- 18:00 -->
+<section class="sec" data-t="18" id="night">
+  <div class="night-a">
+    <div class="bleed rv">
+      <img src="https://images.unsplash.com/photo-1727281970324-4bda7bab3073?w=1100&q=72&auto=format&fit=crop" alt="串焼きの盛り合わせ" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1766762462673-85a4dbfff363?w=700&q=72&auto=format&fit=crop" alt="串焼きと飲み物" loading="lazy">
+    </div>
     <div>
+      <div class="stamp rv"><b>18:00</b><span>夜の部</span></div>
+      <h2 class="big rv">夜は、酒場。</h2>
+      <p class="lead rv d1" style="margin-top:22px">炭火の串と、季節の一品。まずは一杯、冷えたのをどうぞ。お通し300円をいただいております。</p>
+      <div class="oshinagaki rv d2" id="oshi"></div>
+      <p style="margin-top:40px"><a class="more" href="night.html">夜の献立をすべて見る</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 20:00 -->
+<section class="sec" data-t="20" id="utage">
+  <div class="stamp rv"><b>20:00</b><span>宴もたけなわ</span></div>
+  <div class="utage-h">
+    <h2 class="big rv">飲んで、食べて、<br>歌う夜。</h2>
+    <p class="lead rv d1">歓送迎会、同窓会、ただの金曜日。飲み放題付きのコースと、カラオケ付きの個室があります。</p>
+  </div>
+  <div class="courses rv">
+    <div><h3>ともしびコース</h3><div class="y">3,500<small>円</small></div><p>料理6品＋2時間飲み放題。</p></div>
+    <div><h3>串焼き満喫コース</h3><div class="y">4,500<small>円</small></div><p>料理8品・串焼き盛り合わせ付き＋2.5時間飲み放題。</p></div>
+    <div><h3>カラオケ個室</h3><div class="y">+500<small>円</small></div><p>各コースにプラスで、個室をカラオケ付きに。</p></div>
+  </div>
+  <div class="kara">
+    <img class="rv" src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=1100&q=72&auto=format&fit=crop" alt="カラオケのマイク" loading="lazy">
+    <div class="rv d1">
+      <h3 style="font-size:clamp(22px,2.4vw,30px)">料理は、そのまま個室へ。</h3>
+      <ul><li>個室は2部屋（4〜12名さま）</li><li>最新の通信カラオケ</li><li>当日も空きがあればご利用いただけます</li></ul>
+      <a class="btn" href="contact.html">個室を予約する</a>
+    </div>
+  </div>
+</section>
+
+<!-- 22:00 -->
+<section class="sec" data-t="22" id="info">
+  <div class="stamp rv"><b>22:30</b><span>ラストオーダー</span></div>
+  <div class="last">
+    <div class="rv">
       <h2>お知らせ</h2>
       <ul class="news" id="news"></ul>
-      <p class="note">お知らせは、お店のスタッフさまが管理画面から更新できます。</p>
+      <p class="now" id="now" role="status"></p>
     </div>
-    <div>
-      <h2>アクセス</h2>
-      <dl class="info"><dt>住所</dt><dd>〒000-0000 ○○市○○町1-2-3</dd><dt>最寄り駅</dt><dd>○○駅 南口から徒歩3分</dd><dt>電話</dt><dd>000-000-0000</dd></dl>
-      <p style="margin-top:22px"><a class="btn ghost" href="access.html">店舗情報・アクセス</a></p>
+    <div class="rv d1">
+      <h2>店のこと</h2>
+      <dl class="info"><dt>住所</dt><dd>〒000-0000 ○○市○○町1-2-3 ともしびビル1F</dd><dt>最寄り駅</dt><dd>○○駅 南口から徒歩3分</dd><dt>席数</dt><dd>40席（カウンター8・テーブル20・個室2）</dd></dl>
+      <p style="margin-top:28px"><a class="more" href="access.html">地図と道順</a></p>
+    </div>
+    <div class="rsv-blk rv">
+      <h2 class="big" style="font-size:clamp(32px,4.6vw,64px)">ご予約は、<br>お電話かネットで。</h2>
+      <div>
+        <a class="tel" href="tel:000-000-0000">000-000-0000</a>
+        <a class="btn" href="contact.html">ネットで予約する</a>
+        <p class="note">受付 10:00 – 22:00（月曜定休）。電話番号はサンプルです。</p>
+      </div>
     </div>
   </div>
 </section>
+
+<section class="oyasumi" data-t="23">
+  <h2 class="rv">また、明日。</h2>
+  <p class="rv d1">23:00 閉店　／　あすは 11:00 から</p>
+  <p class="note rv d1">※ポートフォリオ用のデモサイトです。店名・メニュー・価格などの掲載内容はすべてサンプルです。</p>
+</section>
+</main>
 
 <footer id="ft"></footer>
 <script src="common.js"></script>
 <script>
 {
-const news=[["2026-12-01","年末年始の営業日と、忘年会コースのご予約受付を始めました。"],["2026-11-15","冬の昼定食に「豚汁定食」が加わりました。"],["2026-11-01","カラオケ個室を改装しました。最大12名さままでご利用いただけます。"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=new Date().getDay();
+
+/* 今週の日替わり */
+const week=[[2,"火","鯖の味噌煮定食"],[3,"水","豚の生姜焼き定食"],[4,"木","チキン南蛮定食"],[5,"金","豚汁と焼き魚定食"],[6,"土","からあげ定食"],[0,"日","天ぷら定食"],[1,"月","定休日"]];
+document.getElementById('week').innerHTML=week.map(([d,w,n])=>`<li${d===today?' class="today"':''}><b>${w}</b><span>${esc(n)}</span><em>${d===1?'—':'950'}</em></li>`).join('');
+
+/* お品書き */
+const menu=[["串焼き",[["ねぎま","180"],["つくね　卵黄添え","250"],["豚バラ","200"],["おまかせ五本盛り","950"]]],["一品",[["だし巻き卵","550"],["自家製ポテトサラダ","450"],["季節野菜の天ぷら","700"]]],["酒",[["生ビール","550"],["ハイボール","450"],["日本酒　一合","600〜"]]]];
+document.getElementById("oshi").innerHTML=menu.map(([h,l])=>`<h3>${h}</h3><ul class="mlist">${l.map(([n,p])=>`<li><b>${esc(n)}</b><em>${p}</em></li>`).join('')}</ul>`).join('');
+
+/* お知らせ・営業状況 */
+const news=[["2026-12-01","年末年始の営業日のお知らせと、忘年会コースのご予約受付をはじめました。"],["2026-11-15","冬の昼の定食に「豚汁定食」が加わりました。"],["2026-11-01","カラオケ個室を改装しました。最大12名さままで。"]];
 document.getElementById('news').innerHTML=news.map(([d,t])=>`<li><time datetime="${d}">${d.replaceAll('-','.')}</time><span>${esc(t)}</span></li>`).join('');
-const n=new Date(),day=n.getDay(),h=n.getHours()+n.getMinutes()/60,el=document.getElementById('now');
-let s,c='';
-if(day===1){s='本日（月曜日）は定休日です';c='closed';}
-else if(h>=11&&h<14.5){s='ただいまランチ営業中';}
-else if(h>=17&&h<23){s='ただいまディナー営業中';}
-else if(h<11){s='本日は11:00からランチ営業';c='closed';}
-else if(h<17){s='17:00からディナー営業';c='closed';}
-else{s='本日の営業は終了しました';c='closed';}
-el.className='now '+c;el.innerHTML=`<span class="dot"></span><b style="display:inline">${s}</b><p class="note" style="margin:8px 0 0">ランチ 11:00–14:30／ディナー 17:00–23:00／月曜定休</p>`;
+const n=new Date(),h=n.getHours()+n.getMinutes()/60,el=document.getElementById('now');let s,o=false;
+if(today===1)s='本日（月曜）は定休日です';else if(h>=11&&h<14.5){s='ただいま昼の部 営業中';o=true}else if(h>=17&&h<23){s='ただいま夜の部 営業中';o=true}else if(h<11)s='本日は 11:00 から';else if(h<17)s='中休み中 — 17:00 から夜の部';else s='本日の営業は終了しました';
+el.textContent=s;el.classList.toggle('open',o);
+
+/* ---- スクロール＝時間 ---- */
+document.querySelector('.hd .logo').insertAdjacentHTML('afterend','<div class="clock" id="clock" aria-hidden="true"><b id="ck">10:00</b><span id="cs">開店前</span></div>');
+const root=document.documentElement,secs=[...document.querySelectorAll('[data-t]')];
+const ck=document.getElementById('ck'),cs=document.getElementById('cs'),clock=document.getElementById('clock'),tl=document.getElementById('tl');
+const dusk=document.getElementById('dusk');
+const T0=10,T1=24;
+// 時刻ごとの色（背景・文字・差し色）
+const stops=[
+ [10,  [243,238,228],[28,25,21],[185,72,42]],
+ [14.5,[241,233,218],[28,25,21],[185,72,42]],
+ [16.3,[229,209,178],[34,25,18],[170,64,34]],
+ [16.9,[196,140,104],[28,17,11],[120,38,18]],
+ [17.4,[84,52,70],[244,233,217],[236,166,78]],
+ [18.4,[26,28,48],[237,228,211],[227,162,74]],
+ [23,  [12,13,22],[237,228,211],[227,162,74]]];
+const lerp=(a,b,k)=>a+(b-a)*k,mix=(a,b,k)=>a.map((v,i)=>Math.round(lerp(v,b[i],k)));
+const rgb=a=>`rgb(${a.join(',')})`;
+const colorAt=t=>{let i=0;while(i<stops.length-2&&t>stops[i+1][0])i++;const A=stops[i],B=stops[i+1],k=Math.min(1,Math.max(0,(t-A[0])/(B[0]-A[0])));return[mix(A[1],B[1],k),mix(A[2],B[2],k),mix(A[3],B[3],k)]};
+// タイムライン
+const pos=t=>(t-T0)/(T1-T0)*100;
+tl.innerHTML='<i></i>'+[[11,14.5],[17,23]].map(([a,b])=>`<span class="biz" style="top:${pos(a)}%;height:${pos(b)-pos(a)}%"></span>`).join('')+[10,12,14,16,18,20,22,24].map(x=>`<em style="top:${pos(x)}%">${x}</em>`).join('')+'<span class="dot" id="dot"></span>';
+const dot=document.getElementById('dot');
+
+let tops=[];
+const measure=()=>{tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)};
+const timeAt=y=>{
+  if(y<=tops[0])return +secs[0].dataset.t;
+  for(let i=0;i<secs.length-1;i++){if(y<tops[i+1]){return lerp(+secs[i].dataset.t,+secs[i+1].dataset.t,(y-tops[i])/(tops[i+1]-tops[i]))}}
+  const last=secs.length-1,end=document.documentElement.scrollHeight-innerHeight*.5;
+  return lerp(+secs[last].dataset.t,23.5,Math.min(1,(y-tops[last])/Math.max(1,end-tops[last])));
+};
+const label=t=>t<11?'開店前　仕込み中':t<14.5?'昼の部　営業中':t<17?'中休み':t<23?'夜の部　営業中':'本日の営業は終了';
+let last=-1;
+const update=()=>{
+  const y=scrollY+innerHeight*.55,t=Math.max(T0,Math.min(23.99,timeAt(y)));
+  // 夕暮れステージ内の進み具合
+  const r=dusk.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  dusk.style.setProperty('--p',p.toFixed(3));
+  dusk.style.setProperty('--n',Math.min(1,Math.max(0,(p-.45)*2.4)).toFixed(3));
+  dusk.style.setProperty('--lt',Math.min(1,Math.max(0,(p-.38)*3.2)).toFixed(3));
+  if(Math.abs(t-last)<.002)return;last=t;
+  const [bg,ink,acc]=colorAt(t);
+  root.style.setProperty('--bg',rgb(bg));root.style.setProperty('--ink',rgb(ink));root.style.setProperty('--acc',rgb(acc));
+  const lit=Math.min(1,Math.max(0,(t-16.9)/.5));root.style.setProperty('--lit',lit.toFixed(3));
+  root.classList.toggle('dark',bg[0]<120);root.style.colorScheme=bg[0]<120?'dark':'light';
+  const hh=Math.floor(t),mm=Math.floor((t-hh)*60);ck.textContent=`${hh}:${String(mm).padStart(2,'0')}`;
+  cs.textContent=label(t);clock.classList.toggle('open',(t>=11&&t<14.5)||(t>=17&&t<23));
+  dot.style.top=pos(t)+'%';
+};
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})};
+addEventListener('scroll',req,{passive:true});
+addEventListener('resize',()=>{measure();req()});
+new ResizeObserver(()=>{measure();req()}).observe(document.body);
+measure();update();
+
+/* 表示アニメーション */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 }
 </script>
 </body>

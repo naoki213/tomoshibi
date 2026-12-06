@@ -6,16 +6,16 @@
 <meta name="robots" content="noindex,nofollow">
 <title>昼のメニュー｜食堂と酒場 ともしび</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border-radius:0;padding:clamp(18px,3vw,32px)}
 .today .day{font-size:14px;color:var(--acc);font-weight:500}
 .today h2{margin:4px 0 10px}
-.today .big{font-family:"Zen Kaku Gothic New";font-size:34px}
+.today .big{font-family:var(--num);font-size:34px}
 .days{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.days button{min-height:44px;min-width:52px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
-.days button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.days button{min-height:44px;min-width:52px;border-radius:0;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 @media(max-width:760px){.today{grid-template-columns:1fr}}
 </style>
 </head>
