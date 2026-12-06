@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>こだわり｜食堂と酒場 ともしび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.step+.step{margin-top:clamp(48px,6vw,88px)}
+.step:nth-child(even) .pic{order:2}
+.step .num{font-family:"Zen Kaku Gothic New";font-size:15px;color:var(--acc)}
+.step h2{margin:6px 0 14px}
+.step p{margin:0;color:var(--sub)}
+@media(max-width:760px){.step{grid-template-columns:1fr}.step:nth-child(even) .pic{order:0}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<section class="ph">
+  <img src="https://images.unsplash.com/photo-1766582931800-fd79665257fa?w=1600&q=70&auto=format&fit=crop" alt="小鉢が並ぶ和食">
+  <div class="wrap"><span>OUR STORY</span><h1>こだわり</h1></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="step">
+      <img class="pic" src="https://images.unsplash.com/photo-1679640616372-424bc1ede223?w=900&q=70&auto=format&fit=crop" alt="からあげとみそ汁の定食" loading="lazy">
+      <div><span class="num">01</span><h2>食材は、顔の見える<br>生産者さんから。</h2><p>野菜は近くの農家さんから、その日の朝に届いたものを使います。お米は契約農家の特別栽培米。毎日食べても飽きない、まっすぐな味を目指しています。</p></div>
+    </div>
+    <div class="step">
+      <img class="pic" src="https://images.unsplash.com/photo-1776145674807-7b1558e760ed?w=900&q=70&auto=format&fit=crop" alt="天ぷらとそば、小鉢の定食" loading="lazy">
+      <div><span class="num">02</span><h2>醤油と味噌は、<br>蔵元から取り寄せ。</h2><p>料理の味を決めるのは調味料です。昔ながらの製法でつくられた醤油と味噌を、蔵元から直接取り寄せています。だしは毎朝、昆布とかつお節から引いています。</p></div>
+    </div>
+    <div class="step">
+      <img class="pic" src="https://images.unsplash.com/photo-1763604048392-18f8383a6542?w=900&q=70&auto=format&fit=crop" alt="炭火で焼かれる串焼き" loading="lazy">
+      <div><span class="num">03</span><h2>夜は、炭火で<br>焼きたてを。</h2><p>夜の串焼きは、注文を受けてから炭火で焼き上げます。香ばしい香りと一緒に、お酒とカラオケでゆっくりお過ごしください。</p></div>
+    </div>
+    <p class="note">※こだわりの内容はサンプルです。実際の内容はお店さまからいただく情報をもとに作成します。</p>
+  </div>
+</section>
+<footer id="ft"></footer>
+<script src="common.js"></script>
+</body>
+</html>
