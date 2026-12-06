@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>店舗情報・アクセス｜食堂と酒場 ともしび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.map{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--card)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.hours{width:100%;border-collapse:collapse;margin-top:18px}
+.hours th,.hours td{padding:12px 6px;border-bottom:1px solid var(--line);text-align:left}
+.hours td{white-space:nowrap}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<section class="ph">
+  <img src="https://images.unsplash.com/photo-1649591840628-767380a19104?w=1600&q=70&auto=format&fit=crop" alt="提灯が灯る店内">
+  <div class="wrap"><span>ACCESS</span><h1>店舗情報・アクセス</h1></div>
+</section>
+<section class="band">
+  <div class="wrap g2" style="align-items:start">
+    <div>
+      <h2>店舗情報</h2>
+      <dl class="info">
+        <dt>店名</dt><dd>食堂と酒場 ともしび</dd>
+        <dt>住所</dt><dd>〒000-0000 ○○市○○町1-2-3 ともしびビル1F</dd>
+        <dt>電話</dt><dd>000-000-0000</dd>
+        <dt>席数</dt><dd>40席（カウンター8席・テーブル20席・カラオケ個室2部屋）</dd>
+        <dt>お支払い</dt><dd>現金・クレジットカード・電子マネー・QRコード決済</dd>
+        <dt>駐車場</dt><dd>なし（近隣のコインパーキングをご利用ください）</dd>
+      </dl>
+      <h2 style="margin-top:44px">営業時間</h2>
+      <table class="hours">
+        <tbody>
+          <tr><th scope="row">ランチ</th><td>11:00 – 14:30（L.O. 14:00）</td></tr>
+          <tr><th scope="row">ディナー</th><td>17:00 – 23:00（L.O. 22:30）</td></tr>
+          <tr><th scope="row">定休日</th><td>月曜日（祝日の場合は翌日）</td></tr>
+        </tbody>
+      </table>
+      <p class="note">※住所・電話番号などはサンプルです。</p>
+    </div>
+    <div>
+      <div class="map" role="img" aria-label="○○駅南口からお店までの簡単な地図">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="300" fill="var(--soft)"/>
+          <g stroke="var(--card)" stroke-width="18" fill="none"><path d="M0 90H400"/><path d="M0 220H400"/><path d="M130 0V300"/><path d="M290 0V300"/></g>
+          <path d="M0 150H400" stroke="var(--sub)" stroke-width="6" stroke-dasharray="16 10" opacity=".5"/>
+          <rect x="70" y="128" width="120" height="44" rx="6" fill="var(--ink)"/>
+          <text x="130" y="156" text-anchor="middle" font-size="15" fill="var(--bg)" font-family="sans-serif">○○駅 南口</text>
+          <path d="M150 172 C170 200 230 214 275 214" stroke="var(--acc)" stroke-width="4" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <ellipse cx="300" cy="234" rx="16" ry="16" fill="var(--acc)"/>
+          <text x="300" y="276" text-anchor="middle" font-size="15" fill="var(--ink)" font-family="sans-serif">ともしび</text>
+          <text x="196" y="246" font-size="13" fill="var(--sub)" font-family="sans-serif">徒歩3分</text>
+        </svg>
+      </div>
+      <p class="note">公開時は、Googleマップを埋め込みます。</p>
+      <h3 style="margin-top:28px;font-size:20px">駅からの道順</h3>
+      <ol style="color:var(--sub);padding-left:1.3em">
+        <li>○○駅の南口を出て、正面の大通りを右へ進みます。</li>
+        <li>ひとつ目の信号を左に曲がります。</li>
+        <li>赤い提灯の出ている建物の1階がともしびです。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<footer id="ft"></footer>
+<script src="common.js"></script>
+</body>
+</html>
