@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>昼のメニュー｜食堂と酒場 ともしび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.today .day{font-size:14px;color:var(--acc);font-weight:500}
+.today h2{margin:4px 0 10px}
+.today .big{font-family:"Zen Kaku Gothic New";font-size:34px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.days button{min-height:44px;min-width:52px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:760px){.today{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<section class="ph">
+  <img src="https://images.unsplash.com/photo-1693129361452-f9a777fe625e?w=1600&q=70&auto=format&fit=crop" alt="とんかつ定食">
+  <div class="wrap"><span>LUNCH 11:00 – 14:30</span><h1>昼のメニュー</h1></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="today">
+      <img class="pic" id="tImg" src="https://images.unsplash.com/photo-1679640616372-424bc1ede223?w=900&q=70&auto=format&fit=crop" alt="日替わり定食">
+      <div>
+        <span class="day" id="tDay"></span>
+        <h2 id="tName"></h2>
+        <p id="tText" style="margin:0;color:var(--sub)"></p>
+        <p class="big" id="tPrice" style="margin:12px 0 0">950<span style="font-size:16px">円（税込）</span></p>
+        <div class="days" role="group" aria-label="曜日を選ぶ" id="days"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>定番の定食</h2>
+    <p class="lead">すべての定食に、ご飯（おかわり無料）・みそ汁・小鉢・お漬物が付きます。</p>
+    <div class="g3" style="margin-top:24px">
+      <article class="card"><img src="https://images.unsplash.com/photo-1693129361452-f9a777fe625e?w=700&q=70&auto=format&fit=crop" alt="とんかつ定食" loading="lazy"><div class="bd"><h3>ロースかつ定食</h3><p>厚切りの豚ロースを、さくっと揚げました。</p><div class="price"><b>1,200円</b><span>税込</span></div></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1679640616372-424bc1ede223?w=700&q=70&auto=format&fit=crop" alt="からあげ定食" loading="lazy"><div class="bd"><h3>からあげ定食</h3><p>醤油と生姜に一晩漬けた、ジューシーなからあげ。</p><div class="price"><b>1,050円</b><span>税込</span></div></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1776145674807-7b1558e760ed?w=700&q=70&auto=format&fit=crop" alt="天ぷらとそばの定食" loading="lazy"><div class="bd"><h3>天ぷらとそば膳</h3><p>海老と季節の野菜の天ぷらに、小さなおそば付き。</p><div class="price"><b>1,350円</b><span>税込</span></div></div></article>
+    </div>
+    <h2 style="margin-top:56px">サイドメニュー・ドリンク</h2>
+    <ul class="mlist" style="max-width:720px">
+      <li><b>ご飯大盛り</b><em>無料</em></li>
+      <li><b>小鉢追加</b><em>200円</em><small>その日のおばんざいから一品</small></li>
+      <li><b>食後のコーヒー／紅茶</b><em>200円</em></li>
+      <li><b>自家製ほうじ茶プリン</b><em>300円</em></li>
+    </ul>
+    <p class="note">※メニュー・価格はサンプルです。公開後は管理画面からメニューや価格を変更できます。</p>
+  </div>
+</section>
+<footer id="ft"></footer>
+<script src="common.js"></script>
+<script>
+{
+const week=[["月","定休日","月曜日は定休日です。火曜日からのご来店をお待ちしています。"],["火","鯖の味噌煮定食","蔵元の味噌でじっくり煮込んだ、ご飯がすすむ一品。"],["水","豚の生姜焼き定食","たっぷりの生姜と玉ねぎで、香ばしく焼き上げます。"],["木","チキン南蛮定食","甘酢と自家製タルタルで仕上げた人気メニュー。"],["金","豚汁と焼き魚定食","具だくさんの豚汁と、その日おすすめの焼き魚。"],["土","からあげ定食","土曜日は特製からあげを、いつもより1個多めに。"],["日","天ぷら定食","海老と季節の野菜を、さくっと揚げたての天ぷらで。"]];
+const order=[1,2,3,4,5,6,0];
+const days=document.getElementById('days');let cur=new Date().getDay();
+const r=()=>{const d=(cur+6)%7,w=week[d];
+document.getElementById('tDay').textContent=(cur===new Date().getDay()?'本日の日替わり（':'日替わり（')+w[0]+'曜日）';
+document.getElementById('tName').textContent=w[1];document.getElementById('tPrice').hidden=d===0;document.getElementById('tText').textContent=w[2];
+days.innerHTML=order.map(i=>`<button type="button" data-d="${i}" aria-pressed="${i===cur}">${week[(i+6)%7][0]}</button>`).join('');};
+days.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.d;r();});
+r();
+}
+</script>
+</body>
+</html>
