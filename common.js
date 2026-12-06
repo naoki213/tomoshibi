@@ -1,0 +1,10 @@
+{
+const pages=[["index.html","トップ"],["concept.html","こだわり"],["lunch.html","昼のメニュー"],["night.html","夜のメニュー・カラオケ"],["access.html","店舗情報・アクセス"]];
+const here=(location.pathname.split('/').pop()||'index.html');
+const logo=`<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2v4" stroke="currentColor" stroke-width="2"/><rect x="9" y="6" width="16" height="4" rx="1" fill="currentColor"/><ellipse cx="17" cy="22" rx="13" ry="12" fill="#e2572b"/><path d="M5 18h24M4.5 24h25M6 30h22" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/><rect x="9" y="33" width="16" height="4" rx="1" fill="currentColor"/></svg>`;
+const hd=document.getElementById('hd'),ft=document.getElementById('ft');
+if(hd){hd.className='hd';hd.innerHTML=`<div class="in"><a class="logo" href="index.html" aria-label="食堂と酒場 ともしび トップへ">${logo}<span><b>ともしび</b><small>昼は食堂、夜は酒場</small></span></a><button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="メニューを開く"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><nav class="nav" id="nav">${pages.slice(1).map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}<a class="btn" href="contact.html"${here==='contact.html'?' aria-current="page"':''}>ご予約・お問い合わせ</a></nav></div>`;
+const m=document.getElementById('menu'),n=document.getElementById('nav');
+m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o);});}
+if(ft){ft.className='ft';ft.innerHTML=`<div class="wrap"><div><b>食堂と酒場 ともしび</b><p>ランチ 11:00–14:30（L.O. 14:00）<br>ディナー 17:00–23:00（L.O. 22:30）<br>定休日 月曜日</p></div><nav aria-label="フッター">${pages.map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}<a href="contact.html">ご予約・お問い合わせ</a></nav><small>Photos: <a href="https://unsplash.com/" style="text-decoration:underline">Unsplash</a>　／　このサイトはポートフォリオ用のデモです。店名・メニュー・価格・住所はすべてサンプルです。　© Tomoshibi (sample)</small></div>`;}
+}
