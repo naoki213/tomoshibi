@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ご予約・お問い合わせ｜食堂と酒場 ともしび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.form{max-width:680px;display:grid;gap:18px;margin-top:26px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+.req{color:#c2410c;font-size:12px;margin-left:6px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+.err{color:#c2410c;font-size:13px;margin:4px 0 0;min-height:1em}
+.done{display:none;max-width:680px;margin-top:26px;padding:24px 28px;border-radius:12px;background:var(--soft)}
+.done.show{display:block}
+.tel{background:var(--card);border-radius:12px;padding:22px 24px}
+.tel b{font-family:"Zen Kaku Gothic New";font-size:26px;display:block}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<section class="ph">
+  <img src="https://images.unsplash.com/photo-1748864469370-0d7b79f1c55c?w=1600&q=70&auto=format&fit=crop" alt="ビールジョッキで乾杯する様子">
+  <div class="wrap"><span>RESERVATION</span><h1>ご予約・お問い合わせ</h1></div>
+</section>
+<section class="band">
+  <div class="wrap g2" style="align-items:start">
+    <div>
+      <h2>ネット予約</h2>
+      <p class="lead">宴会コースやカラオケ個室のご予約はこちらから。確認のご連絡をもって予約確定となります。</p>
+      <form class="form" id="form" novalidate>
+        <div class="row">
+          <div><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" autocomplete="name"><p class="err" id="e-name"></p></div>
+          <div><label for="f-mail">メールアドレス<span class="req">必須</span></label><input id="f-mail" type="email" autocomplete="email"><p class="err" id="e-mail"></p></div>
+        </div>
+        <div class="row">
+          <div><label for="f-date">ご来店日</label><input id="f-date" type="date"></div>
+          <div><label for="f-time">時間帯</label><select id="f-time"><option>ランチ（11:00〜）</option><option selected>ディナー（17:00〜）</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="f-num">人数</label><select id="f-num"></select></div>
+          <div><label for="f-plan">ご希望</label><select id="f-plan"><option>席のみ</option><option>ともしびコース</option><option>串焼き満喫コース</option><option>カラオケ個室プラン</option></select></div>
+        </div>
+        <div><label for="f-msg">ご要望・ご質問</label><textarea id="f-msg" placeholder="アレルギーや記念日など、お気軽にご記入ください"></textarea></div>
+        <div><button class="btn" type="submit">予約内容を送信する</button></div>
+      </form>
+      <div class="done" id="done" role="status" aria-live="polite"><h3 style="font-size:22px">ご予約ありがとうございます</h3><p id="done-text"></p><p class="note">※デモサイトのため、実際には送信されません。</p></div>
+    </div>
+    <aside class="tel">
+      <h3 style="font-size:18px">お電話でのご予約</h3>
+      <b>000-000-0000</b>
+      <p class="note" style="margin-top:6px">受付時間 10:00〜22:00（月曜定休）<br>当日のご予約はお電話がスムーズです。</p>
+      <p class="note">※電話番号はサンプルです。</p>
+    </aside>
+  </div>
+</section>
+<footer id="ft"></footer>
+<script src="common.js"></script>
+<script>
+{
+const num=document.getElementById('f-num');num.innerHTML=Array.from({length:12},(_,i)=>`<option>${i+1}名</option>`).join('')+'<option>13名以上</option>';num.value='2名';
+const d=new Date(),p=n=>String(n).padStart(2,'0');document.getElementById('f-date').min=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+const f=document.getElementById('form');
+f.addEventListener('submit',e=>{e.preventDefault();
+const n=document.getElementById('f-name').value.trim(),m=document.getElementById('f-mail').value.trim();
+const en=document.getElementById('e-name'),em=document.getElementById('e-mail');
+en.textContent=n?'':'お名前を入力してください。';em.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'':'メールアドレスを正しく入力してください。';
+if(!n){document.getElementById('f-name').focus();return}if(em.textContent){document.getElementById('f-mail').focus();return}
+const date=document.getElementById('f-date').value;
+document.getElementById('done-text').textContent=`${n} 様、${date?date.replaceAll('-','/')+'の':''}${document.getElementById('f-time').value.split('（')[0]}・${num.value}（${document.getElementById('f-plan').value}）のご予約を承りました。確認のご連絡をお送りします。`;
+f.style.display='none';document.getElementById('done').classList.add('show');});
+}
+</script>
+</body>
+</html>
